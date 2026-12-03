@@ -33,7 +33,7 @@ rm -rf "$B" && mkdir -p "$B/gen" "$B/classes" "$B/dex"
 "$BT/aapt2" link -o "$B/app-unsigned.apk" -I "$AJ" \
   --manifest app/src/main/AndroidManifest.xml --java "$B/gen" \
   --min-sdk-version 21 --target-sdk-version 28 \
-  --version-code 1 --version-name 1.0 "$B/compiled-res.zip"
+  --version-code 2 --version-name 1.1 "$B/compiled-res.zip"
 
 "$KOTLINC_HOME/bin/kotlinc" -J-Xmx1024m -jvm-target 1.8 -cp "$AJ" -d "$B/classes" \
   app/src/main/java/com/reza/musemulti/*.kt "$B/gen/com/reza/musemulti/R.java"
