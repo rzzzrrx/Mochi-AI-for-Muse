@@ -1,0 +1,18 @@
+# Keystore & signing — NEVER push to GitHub
+*.keystore
+*.jks
+keystore/
+
+# local.properties contains local SDK paths
+local.properties
+
+# Build outputs
+build/
+.gradle/
+*.apk
+*.aab
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.DS_Store
