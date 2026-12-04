@@ -29,20 +29,29 @@ screen. The key is stored encrypted on-device (EncryptedSharedPreferences)
 and is never committed. The agent backend is one swappable interface, so a
 future official Muse API can replace it.
 
-## Build
+## Build & Publish (GitHub Releases)
 
 Requires JDK 17 + Android SDK 34 + Gradle 8.2:
 
 ```bash
 sh tools/decode-fonts.sh   # once, after cloning (fonts are stored base64-encoded)
-gradle assembleDebug
+gradle assembleDebug       # debug APK
+gradle assembleRelease     # R8-minified release APK
 ```
 
-The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`.
+Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
+Release APK: `app/build/outputs/apk/release/app-release.apk` (or `app-release-unsigned.apk` when signing env vars are not set).
 
-A GitHub Actions workflow (`.github/workflows/build-apk.yml`) builds the
-debug APK on every push to `main` and uploads it as an artifact — download it
-from the Actions tab of the run.
+### Signed Release APKs
+
+Set these environment variables locally (or as GitHub Actions repository secrets) to produce signed release APKs without committing any keystore:
+
+- `MOCHI_KEYSTORE_PATH` (or `MOCHI_KEYSTORE_BASE64` in GitHub Actions)
+- `MOCHI_KEYSTORE_PASSWORD`
+- `MOCHI_KEY_ALIAS`
+- `MOCHI_KEY_PASSWORD`
+
+The GitHub Actions workflow (`.github/workflows/build-apk.yml`) runs Android Lint and builds both debug and release APKs on every push/PR to `main`. Pushing a version tag (e.g. `v1.0.0`) automatically publishes a GitHub Release with the release APK attached.
 
 ## Limitations (honest, no bypass)
 

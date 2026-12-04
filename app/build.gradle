@@ -4,6 +4,12 @@ plugins {
     id 'com.google.devtools.ksp'
 }
 
+def releaseKeystorePath = System.getenv("MOCHI_KEYSTORE_PATH")
+def releaseKeystorePassword = System.getenv("MOCHI_KEYSTORE_PASSWORD")
+def releaseKeyAlias = System.getenv("MOCHI_KEY_ALIAS")
+def releaseKeyPassword = System.getenv("MOCHI_KEY_PASSWORD")
+def hasReleaseSigning = releaseKeystorePath && releaseKeystorePassword && releaseKeyAlias && releaseKeyPassword && file(releaseKeystorePath).exists()
+
 android {
     namespace 'com.reza.mochiai'
     compileSdk 34
@@ -13,12 +19,26 @@ android {
         minSdk 24
         targetSdk 34
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseKeystorePath)
+                storePassword releaseKeystorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {
@@ -30,9 +50,14 @@ android {
     }
     buildFeatures {
         compose true
+        buildConfig true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = '1.5.8'
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds true
     }
 }
 

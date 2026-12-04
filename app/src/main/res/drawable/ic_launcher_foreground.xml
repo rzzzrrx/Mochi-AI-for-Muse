@@ -4,16 +4,18 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Centered cozy Mochi chat bubble inside 66dp adaptive safe zone -->
+    <path
+        android:fillColor="#FAF1E8"
+        android:pathData="M54,28C39.64,28 28,38.07 28,50.5C28,56.83 31.02,62.54 35.9,66.62L33.2,76.4C32.94,77.33 33.86,78.13 34.74,77.74L44.8,73.25C47.71,74.06 50.8,74.5 54,74.5C68.36,74.5 80,64.43 80,52C80,39.57 68.36,28 54,28Z" />
+    <!-- Three multi-agent dots in terracotta, deep teal, and warm peach -->
     <path
         android:fillColor="#8C3210"
-        android:pathData="M18,18h72v72h-72z" />
+        android:pathData="M42,46a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,30a20,20 0 1,0 0,40a20,20 0 1,0 0,-40z" />
+        android:fillColor="#005A6B"
+        android:pathData="M54,46a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
     <path
-        android:fillColor="#FDB69E"
-        android:pathData="M46,46a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
-    <path
-        android:fillColor="#8C3210"
-        android:pathData="M48,52h12v3H48zM48,58h12v3H48z" />
+        android:fillColor="#BF542C"
+        android:pathData="M66,46a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
 </vector>

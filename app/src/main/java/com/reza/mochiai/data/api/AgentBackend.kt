@@ -39,6 +39,12 @@ interface AgentBackend {
         history: List<ChatMessageEntity>,
         userText: String,
     ): Flow<String>
+
+    /**
+     * Lightweight connectivity check for the currently configured API key.
+     * Returns [Result.success] with a short status message or [Result.failure].
+     */
+    suspend fun testConnection(): Result<String>
 }
 
 class MissingApiKeyException : Exception(

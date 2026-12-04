@@ -49,15 +49,23 @@ object AccountStore {
     }
 
     fun saveCookies(context: Context, slot: Int) {
+        if (slot !in 0 until MAX_ACCOUNTS) return
         val cm = CookieManager.getInstance()
+        cm.flush()
         val obj = JSONObject()
         for (url in COOKIE_URLS) {
             val cookies = cm.getCookie(url)
             if (!cookies.isNullOrEmpty()) obj.put(url, cookies)
         }
         try {
-            cookieFile(context, slot).writeText(obj.toString())
-        } catch (e: Exception) {
+            val target = cookieFile(context, slot)
+            val tmp = File(context.filesDir, "account_${slot}_cookies.json.tmp")
+            tmp.writeText(obj.toString())
+            if (!tmp.renameTo(target)) {
+                target.writeText(obj.toString())
+                tmp.delete()
+            }
+        } catch (_: Exception) {
             // Ignore; the account will read as not logged in.
         }
     }

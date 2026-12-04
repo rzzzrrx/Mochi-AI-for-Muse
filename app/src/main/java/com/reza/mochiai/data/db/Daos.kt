@@ -30,11 +30,17 @@ interface RoomDao {
     @Query("SELECT * FROM chat_rooms ORDER BY updatedAt DESC")
     fun allRooms(): Flow<List<ChatRoomEntity>>
 
+    @Query("SELECT * FROM chat_rooms WHERE isGroupRoom = 1 ORDER BY updatedAt DESC")
+    fun groupRooms(): Flow<List<ChatRoomEntity>>
+
     @Query("SELECT * FROM chat_rooms WHERE roomId = :id LIMIT 1")
     suspend fun roomById(id: String): ChatRoomEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(room: ChatRoomEntity)
+
+    @Query("UPDATE chat_rooms SET updatedAt = :updatedAt WHERE roomId = :roomId")
+    suspend fun touchRoom(roomId: String, updatedAt: Long)
 
     @Query("DELETE FROM chat_rooms WHERE roomId = :id")
     suspend fun deleteById(id: String)
