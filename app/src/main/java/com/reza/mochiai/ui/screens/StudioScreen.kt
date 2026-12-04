@@ -2,6 +2,7 @@ package com.reza.mochiai.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -200,6 +201,7 @@ fun StudioScreen(viewModel: AppViewModel) {
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
                     border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
                         selected = viewModel.studioStyle == style,
                         borderColor = MaterialTheme.colorScheme.outlineVariant,
                         selectedBorderColor = Color.Transparent,
@@ -376,6 +378,7 @@ private fun StudioTypeChip(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ),
         border = FilterChipDefaults.filterChipBorder(
+            enabled = true,
             selected = selected,
             borderColor = MaterialTheme.colorScheme.outlineVariant,
             selectedBorderColor = Color.Transparent,
