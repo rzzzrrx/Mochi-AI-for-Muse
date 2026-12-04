@@ -229,18 +229,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---------- studio (Phase 4, part 1) ----------
-    var studioMode by mutableStateOf(StudioMode.Single)
-        private set
+    private var _studioMode by mutableStateOf(StudioMode.Single)
+    val studioMode: StudioMode get() = _studioMode
     var studioSelected by mutableStateOf<Set<String>>(emptySet())
         private set
-    var studioType by mutableStateOf(StudioType.Picture)
-        private set
-    var studioStyle by mutableStateOf("Pastel Gouache")
-        private set
-    var studioPrompt by mutableStateOf(
+    private var _studioType by mutableStateOf(StudioType.Picture)
+    val studioType: StudioType get() = _studioType
+    private var _studioStyle by mutableStateOf("Pastel Gouache")
+    val studioStyle: String get() = _studioStyle
+    private var _studioPrompt by mutableStateOf(
         "Cozy sunlit Japanese bakery window with warm croissants and a sleeping ginger cat"
     )
-        private set
+    val studioPrompt: String get() = _studioPrompt
     var studioOutput by mutableStateOf<String?>(null)
         private set
     var studioGenerating by mutableStateOf(false)
@@ -249,7 +249,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val studioStyles = listOf("Pastel Gouache", "3D Clay", "Cinematic", "Anime", "Cozy Lo-Fi")
 
     fun setStudioMode(mode: StudioMode) {
-        studioMode = mode
+        _studioMode = mode
         if (mode == StudioMode.Single && studioSelected.size > 1) {
             studioSelected = setOf(studioSelected.first())
         }
@@ -273,9 +273,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setStudioType(type: StudioType) { studioType = type }
-    fun setStudioStyle(style: String) { studioStyle = style }
-    fun setStudioPrompt(text: String) { studioPrompt = text }
+    fun setStudioType(type: StudioType) { _studioType = type }
+    fun setStudioStyle(style: String) { _studioStyle = style }
+    fun setStudioPrompt(text: String) { _studioPrompt = text }
 
     /**
      * Honest generation: there is no image/audio rendering backend wired
@@ -490,8 +490,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---------- group rooms (Phase 4, part 2) ----------
-    var roomTopic by mutableStateOf("Midnight Ramen & Sci-Fi")
-        private set
+    private var _roomTopic by mutableStateOf("Midnight Ramen & Sci-Fi")
+    val roomTopic: String get() = _roomTopic
     var roomInvited by mutableStateOf<Set<String>>(emptySet())
         private set
     var openRoomId by mutableStateOf<String?>(null)
@@ -512,7 +512,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private var discussionJob: Job? = null
 
-    fun setRoomTopic(text: String) { roomTopic = text }
+    fun setRoomTopic(text: String) { _roomTopic = text }
 
     fun toggleRoomInvite(accountId: String) {
         val next = roomInvited.toMutableSet()
