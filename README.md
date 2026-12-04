@@ -5,6 +5,7 @@
 ![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024–34)-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A local-first Android workspace for managing multiple **Muse AI** accounts, featuring 1-on-1 streaming chatrooms, a photo/audio brief studio, a swappable planning-and-coding workspace, and multi-agent group discussion rooms. Built with Kotlin and Jetpack Compose (Material 3).
 
@@ -92,4 +93,4 @@ To produce a signed release build without committing any keystore, set these env
 
 ## License
 
-Personal project — source code is free to use for your own purposes.
+Licensed under the [MIT License](LICENSE).
